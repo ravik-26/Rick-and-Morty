@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.Scaffold
@@ -29,6 +30,7 @@ import com.example.rickandmorty.ui.theme.RickAndMortyTheme
 @Composable
 fun ListScreen(
     onItemClick: (Int) -> Unit,
+    onLogoutClick: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: ListViewModel = hiltViewModel()
 ) {
@@ -36,6 +38,7 @@ fun ListScreen(
     ListScreenContent(
         uiState = uiState,
         onItemClick = onItemClick,
+        onLogoutClick = onLogoutClick,
         modifier = modifier
     )
 }
@@ -44,9 +47,17 @@ fun ListScreen(
 fun ListScreenContent(
     uiState: Resource<List<Character>>,
     onItemClick: (Int) -> Unit,
+    onLogoutClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Scaffold(modifier = modifier.fillMaxSize()) { paddingValues ->
+    Scaffold(modifier = modifier.fillMaxSize(), floatingActionButton = {
+        Button(
+            modifier = Modifier,
+            onClick = onLogoutClick
+        ) {
+            Text(text = "Logout")
+        }
+    }) { paddingValues ->
         when (uiState) {
             is Resource.Loading -> {
                 Box(
@@ -148,7 +159,8 @@ private fun ListScreenSuccessPreview() {
     RickAndMortyTheme {
         ListScreenContent(
             uiState = Resource.Success(characters),
-            onItemClick = {}
+            onItemClick = {},
+            onLogoutClick = {}
         )
     }
 }
@@ -159,7 +171,8 @@ private fun ListScreenErrorPreview() {
     RickAndMortyTheme {
         ListScreenContent(
             uiState = Resource.Error("Something went wrong"),
-            onItemClick = {}
+            onItemClick = {},
+            onLogoutClick = {}
         )
     }
 }
@@ -170,7 +183,8 @@ private fun ListScreenLoadingPreview() {
     RickAndMortyTheme {
         ListScreenContent(
             uiState = Resource.Loading(),
-            onItemClick = {}
+            onItemClick = {},
+            onLogoutClick = {}
         )
     }
 }

@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "55338428940",
+    "project_id": "rick-and-morty-f6682",
+    "storage_bucket": "rick-and-morty-f6682.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:55338428940:android:91d1a6489ec3cde9ab5c29",
+        "android_client_info": {
+          "package_name": "com.example.rickandmorty"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "55338428940-sj83f9pq72rhb8gnb5dtsmdfet148rt0.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.rickandmorty",
+            "certificate_hash": "498ae2a675e9e93a1f2a2c4941978581997b08f1"
+          }
+        },
+        {
+          "client_id": "55338428940-50g1hmnhmikdstk0j182qsmlhuhvqr7g.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCl0iVTSik4SDIKe2jzCQeOHxC7cAE0HlQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "55338428940-50g1hmnhmikdstk0j182qsmlhuhvqr7g.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
