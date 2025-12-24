@@ -14,9 +14,7 @@ import javax.inject.Singleton
 object RepositoryModule {
     @Provides
     @Singleton
-    fun provideCharacterRepository(
-        api: ApiService,
-    ): CharacterRepository {
+    fun provideCharacterRepository(api: ApiService): CharacterRepository {
         return CharacterRepositoryImpl(api)
     }
 }
