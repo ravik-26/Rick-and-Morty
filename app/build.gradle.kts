@@ -74,6 +74,10 @@ dependencies {
     implementation(libs.androidx.credentials.play.services.auth)
     implementation(libs.googleid)
 
+    // paging
+    implementation(libs.paging.runtime)
+    implementation(libs.paging.compose)
+
     // tests
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
